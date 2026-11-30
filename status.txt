@@ -1,0 +1,40 @@
+12:34:54 budget (App token, limit 15000): core 13465, graphql 10000, queue 29092, busy 54/54
+12:34:54 review disk: 24218 MB free, checkout budget 54
+12:34:54 budget pace: 55 calls/min, 33 min to reset, slots allowed 54
+12:35:09 review admission deferred: unable to save the queue row
+12:35:09 budget (App token, limit 15000): core 12744, graphql 9997, queue 29092, busy 39/54
+12:35:09 review disk: 24751 MB free, checkout budget 54
+12:35:22 merger: prepared sparse checkout for slot 1
+12:35:24 budget (App token, limit 15000): core 12723, graphql 9997, queue 29092, busy 39/54
+12:35:24 review disk: 24348 MB free, checkout budget 54
+12:35:24 budget pace: 64 calls/min, 18 min to reset, slots allowed 54
+12:35:28 review admission deferred: unable to save the queue row
+12:35:39 budget (App token, limit 15000): core 12712, graphql 9997, queue 29063, busy 33/54
+12:35:39 review disk: 24623 MB free, checkout budget 54
+12:35:39 budget pace: 57 calls/min, 18 min to reset, slots allowed 54
+12:35:41 review admission deferred: unable to save the queue row
+12:35:45 merger: prepared sparse checkout for slot 5
+12:35:45 merger: prepared sparse checkout for slot 3
+12:35:54 budget (App token, limit 15000): core 12693, graphql 9992, queue 29067, busy 34/54
+12:35:54 review disk: 24621 MB free, checkout budget 54
+12:35:54 budget pace: 63 calls/min, 18 min to reset, slots allowed 54
+12:36:08 pending: published {"items":18161,"prs":59909}
+12:36:09 budget (App token, limit 15000): core 12684, graphql 9992, queue 29067, busy 33/54
+12:36:09 review disk: 24625 MB free, checkout budget 54
+12:36:09 budget pace: 54 calls/min, 17 min to reset, slots allowed 54
+12:36:19 review admission deferred: unable to save the queue row
+12:36:24 budget (App token, limit 15000): core 12651, graphql 9992, queue 29092, busy 39/54
+12:36:24 review disk: 24805 MB free, checkout budget 54
+12:36:24 budget pace: 80 calls/min, 17 min to reset, slots allowed 54
+12:36:38 budget (App token, limit 15000): core 13419, graphql 9980, queue 29092, busy 38/54
+12:36:38 review disk: 24761 MB free, checkout budget 54
+12:36:39 merger: prepared sparse checkout for slot 12
+12:36:39 merger: prepared sparse checkout for slot 13
+12:36:54 budget (App token, limit 15000): core 13413, graphql 9980, queue 29111, busy 23/54
+12:36:54 review disk: 24759 MB free, checkout budget 54
+12:36:54 budget pace: 60 calls/min, 31 min to reset, slots allowed 54
+12:36:55 review admission deferred: unable to save the queue row
+12:37:08 budget (App token, limit 15000): core 12595, graphql 9992, queue 29111, busy 1/54
+12:37:08 review disk: 25049 MB free, checkout budget 54
+12:37:09 merger: prepared sparse checkout for slot 4
+12:37:09 merger: prepared sparse checkout for slot 2
