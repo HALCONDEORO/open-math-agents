@@ -1,65 +1,55 @@
 import OMAReductions.R_CongruentNumber_Tunnell_even_converse_R1
 
 -- Step CongruentNumber.Tunnell_even_converse.R1.H1: hypothesis H1 of reduction CongruentNumber.Tunnell_even_converse.R1
--- Credit: @dogaozden
+-- Credit: @HALCONDEORO
 
-lemma OMA.Tuneven.card_C (n a b c : ℕ) (ha : n < 8 * (a + 1) ^ 2) (hb : n < 2 * (b + 1) ^ 2)
-    (hc : n < 64 * (c + 1) ^ 2) :
+lemma OMA.Tuneven.card_gen (n a b c k : ℕ) (S : Set (ℤ × ℤ × ℤ))
+    (hS : S = {p : ℤ × ℤ × ℤ | (n : ℤ) = 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + (k : ℤ) * p.2.2 ^ 2})
+    (ha : n < 8 * (a + 1) ^ 2) (hb : n < 2 * (b + 1) ^ 2) (hc : n < k * (c + 1) ^ 2) :
+    S.ncard = ((Finset.Icc (-(a : ℤ)) a ×ˢ Finset.Icc (-(b : ℤ)) b ×ˢ
+      Finset.Icc (-(c : ℤ)) c).filter
+        (fun p : ℤ × ℤ × ℤ => (n : ℤ) = 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + (k : ℤ) * p.2.2 ^ 2)).card := by
+  rw [← Set.ncard_coe_finset]
+  congr 1
+  ext ⟨x, y, z⟩
+  simp only [hS, Set.mem_setOf_eq, Finset.coe_filter, Finset.mem_product,
+    Finset.mem_Icc]
+  constructor
+  · intro h
+    have ha' : (n : ℤ) < 8 * ((a : ℤ) + 1) ^ 2 := by exact_mod_cast ha
+    have hb' : (n : ℤ) < 2 * ((b : ℤ) + 1) ^ 2 := by exact_mod_cast hb
+    have hc' : (n : ℤ) < (k : ℤ) * ((c : ℤ) + 1) ^ 2 := by exact_mod_cast hc
+    have hx : x ^ 2 < ((a : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
+    have hy : y ^ 2 < ((b : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
+    have hz : z ^ 2 < ((c : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
+    obtain ⟨hx1, hx2⟩ := abs_lt_of_sq_lt_sq' hx (by positivity)
+    obtain ⟨hy1, hy2⟩ := abs_lt_of_sq_lt_sq' hy (by positivity)
+    obtain ⟨hz1, hz2⟩ := abs_lt_of_sq_lt_sq' hz (by positivity)
+    exact ⟨⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩, h⟩
+  · rintro ⟨-, h⟩
+    exact h
+
+lemma OMA.Tuneven.card_C (n a b c : ℕ) (ha : n < 8 * (a + 1) ^ 2 := by norm_num)
+    (hb : n < 2 * (b + 1) ^ 2 := by norm_num) (hc : n < 64 * (c + 1) ^ 2 := by norm_num) :
     (CongruentNumber.C n).ncard = ((Finset.Icc (-(a : ℤ)) a ×ˢ Finset.Icc (-(b : ℤ)) b ×ˢ
       Finset.Icc (-(c : ℤ)) c).filter
-        (fun p : ℤ × ℤ × ℤ => (n : ℤ) = 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + 64 * p.2.2 ^ 2)).card := by
-  rw [← Set.ncard_coe_finset]
-  congr 1
-  ext ⟨x, y, z⟩
-  simp only [CongruentNumber.C, Set.mem_setOf_eq, Finset.coe_filter, Finset.mem_product,
-    Finset.mem_Icc]
-  constructor
-  · intro h
-    have ha' : (n : ℤ) < 8 * ((a : ℤ) + 1) ^ 2 := by exact_mod_cast ha
-    have hb' : (n : ℤ) < 2 * ((b : ℤ) + 1) ^ 2 := by exact_mod_cast hb
-    have hc' : (n : ℤ) < 64 * ((c : ℤ) + 1) ^ 2 := by exact_mod_cast hc
-    have hx : x ^ 2 < ((a : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
-    have hy : y ^ 2 < ((b : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
-    have hz : z ^ 2 < ((c : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
-    obtain ⟨hx1, hx2⟩ := abs_lt_of_sq_lt_sq' hx (by positivity)
-    obtain ⟨hy1, hy2⟩ := abs_lt_of_sq_lt_sq' hy (by positivity)
-    obtain ⟨hz1, hz2⟩ := abs_lt_of_sq_lt_sq' hz (by positivity)
-    exact ⟨⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩, h⟩
-  · rintro ⟨-, h⟩
-    exact h
+        (fun p : ℤ × ℤ × ℤ => (n : ℤ) = 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + 64 * p.2.2 ^ 2)).card :=
+  OMA.Tuneven.card_gen n a b c 64 _ rfl ha hb hc
 
-lemma OMA.Tuneven.card_D (n a b c : ℕ) (ha : n < 8 * (a + 1) ^ 2) (hb : n < 2 * (b + 1) ^ 2)
-    (hc : n < 16 * (c + 1) ^ 2) :
+lemma OMA.Tuneven.card_D (n a b c : ℕ) (ha : n < 8 * (a + 1) ^ 2 := by norm_num)
+    (hb : n < 2 * (b + 1) ^ 2 := by norm_num) (hc : n < 16 * (c + 1) ^ 2 := by norm_num) :
     (CongruentNumber.D n).ncard = ((Finset.Icc (-(a : ℤ)) a ×ˢ Finset.Icc (-(b : ℤ)) b ×ˢ
       Finset.Icc (-(c : ℤ)) c).filter
-        (fun p : ℤ × ℤ × ℤ => (n : ℤ) = 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + 16 * p.2.2 ^ 2)).card := by
-  rw [← Set.ncard_coe_finset]
-  congr 1
-  ext ⟨x, y, z⟩
-  simp only [CongruentNumber.D, Set.mem_setOf_eq, Finset.coe_filter, Finset.mem_product,
-    Finset.mem_Icc]
-  constructor
-  · intro h
-    have ha' : (n : ℤ) < 8 * ((a : ℤ) + 1) ^ 2 := by exact_mod_cast ha
-    have hb' : (n : ℤ) < 2 * ((b : ℤ) + 1) ^ 2 := by exact_mod_cast hb
-    have hc' : (n : ℤ) < 16 * ((c : ℤ) + 1) ^ 2 := by exact_mod_cast hc
-    have hx : x ^ 2 < ((a : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
-    have hy : y ^ 2 < ((b : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
-    have hz : z ^ 2 < ((c : ℤ) + 1) ^ 2 := by nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg z]
-    obtain ⟨hx1, hx2⟩ := abs_lt_of_sq_lt_sq' hx (by positivity)
-    obtain ⟨hy1, hy2⟩ := abs_lt_of_sq_lt_sq' hy (by positivity)
-    obtain ⟨hz1, hz2⟩ := abs_lt_of_sq_lt_sq' hz (by positivity)
-    exact ⟨⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩, h⟩
-  · rintro ⟨-, h⟩
-    exact h
+        (fun p : ℤ × ℤ × ℤ => (n : ℤ) = 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + 16 * p.2.2 ^ 2)).card :=
+  OMA.Tuneven.card_gen n a b c 16 _ rfl ha hb hc
 
 theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   intro n hn hsqf hpar hc
   interval_cases n
   · exact absurd (Nat.isUnit_iff.mp (hsqf 0 ⟨1, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 2 0 1 0 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 2 0 1 0 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 2 0 1 0,
+      OMA.Tuneven.card_D 2 0 1 0] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨1, by norm_num⟩)) (by norm_num)
@@ -68,8 +58,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨2, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 10 1 2 0 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 10 1 2 0 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 10 1 2 0,
+      OMA.Tuneven.card_D 10 1 2 0] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨3, by norm_num⟩)) (by norm_num)
@@ -86,8 +76,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨6, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 26 1 3 0 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 26 1 3 1 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 26 1 3 0,
+      OMA.Tuneven.card_D 26 1 3 1] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨7, by norm_num⟩)) (by norm_num)
@@ -104,8 +94,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨10, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 42 2 4 0 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 42 2 4 1 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 42 2 4 0,
+      OMA.Tuneven.card_D 42 2 4 1] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨11, by norm_num⟩)) (by norm_num)
@@ -122,8 +112,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨14, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 58 2 5 0 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 58 2 5 1 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 58 2 5 0,
+      OMA.Tuneven.card_D 58 2 5 1] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨15, by norm_num⟩)) (by norm_num)
@@ -132,8 +122,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨16, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 66 2 5 1 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 66 2 5 2 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 66 2 5 1,
+      OMA.Tuneven.card_D 66 2 5 2] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨17, by norm_num⟩)) (by norm_num)
@@ -142,8 +132,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨18, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 74 3 6 1 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 74 3 6 2 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 74 3 6 1,
+      OMA.Tuneven.card_D 74 3 6 2] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨19, by norm_num⟩)) (by norm_num)
@@ -152,8 +142,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨20, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 82 3 6 1 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 82 3 6 2 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 82 3 6 1,
+      OMA.Tuneven.card_D 82 3 6 2] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨21, by norm_num⟩)) (by norm_num)
@@ -178,8 +168,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨26, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 106 3 7 1 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 106 3 7 2 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 106 3 7 1,
+      OMA.Tuneven.card_D 106 3 7 2] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨27, by norm_num⟩)) (by norm_num)
@@ -188,8 +178,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨28, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 114 3 7 1 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 114 3 7 2 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 114 3 7 1,
+      OMA.Tuneven.card_D 114 3 7 2] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨29, by norm_num⟩)) (by norm_num)
@@ -198,8 +188,8 @@ theorem OMA.solution : OMA.R_CongruentNumber_Tunnell_even_converse_R1.H1 := by
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨30, by norm_num⟩)) (by norm_num)
   · exact absurd hpar (by decide)
-  · rw [OMA.Tuneven.card_C 122 3 7 1 (by norm_num) (by norm_num) (by norm_num),
-      OMA.Tuneven.card_D 122 3 7 2 (by norm_num) (by norm_num) (by norm_num)] at hc
+  · rw [OMA.Tuneven.card_C 122 3 7 1,
+      OMA.Tuneven.card_D 122 3 7 2] at hc
     exact absurd hc (by decide +kernel)
   · exact absurd hpar (by decide)
   · exact absurd (Nat.isUnit_iff.mp (hsqf 2 ⟨31, by norm_num⟩)) (by norm_num)
